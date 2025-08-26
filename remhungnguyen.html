@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Rèm Hùng Nguyễn | Cửa hàng rèm cửa</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --brand:#6C5CE7;
+      --brand-dark:#4d3fd5;
+      --bg:#0f1226;
+      --card:#161a34;
+      --muted:#a9b2d6;
+      --accent:#22d3ee;
+      --success:#22c55e;
+      --warning:#f59e0b;
+      --danger:#ef4444;
+    }
+    html,body{font-family:"Plus Jakarta Sans",system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,#0a0d21 0%, #0f1226 60%, #101430 100%); color:#e9ecf7}
+    .glass{background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03)); backdrop-filter: blur(10px); border:1px solid rgba(255,255,255,0.08)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;font-weight:600;border-radius:0.75rem;transition:all .2s}
+    .btn-primary{background:var(--brand);color:white}
+    .btn-primary:hover{background:var(--brand-dark); transform: translateY(-1px)}
+    .btn-light{background:#22284d;color:#e9ecf7}
+    .btn-light:hover{background:#283063}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.14);color:#e9ecf7}
+    .btn-ghost:hover{background:rgba(255,255,255,0.06)}
+    .tag{border:1px solid rgba(255,255,255,0.14); background:rgba(255,255,255,0.05)}
+    .card{background:linear-gradient(180deg,#171b36,#141836); border:1px solid rgba(255,255,255,0.08)}
+    .shadow-soft{box-shadow:0 10px 30px rgba(0,0,0,0.35)}
+    .hero-grad{background: radial-gradient(1200px 600px at 80% -10%, rgba(108, 92, 231,.28), transparent 55%), radial-gradient(900px 500px at -10% 10%, rgba(34, 211, 238,.25), transparent 50%)}
+    .pill{border-radius:999px}
+    .ring-brand{box-shadow:0 0 0 6px rgba(108,92,231,0.12)}
+    .input{background:#121633;border:1px solid rgba(255,255,255,0.12); color:#e9ecf7; border-radius:0.75rem}
+    .input:focus{outline:none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(34,211,238,0.15)}
+    .divider{height:1px;background:linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent)}
+    .badge{background: rgba(34,211,238,0.14); color:#8af2ff; border:1px solid rgba(34,211,238,0.3)}
+    .price{color:#d6e4ff}
+    .grid-auto{display:grid; grid-template-columns: repeat(12, minmax(0,1fr)); gap:1rem}
+    .hover-lift{transition: transform .2s, box-shadow .2s}
+    .hover-lift:hover{transform: translateY(-4px)}
+    .nav-active{color:#8af2ff}
+    .sticky-cart{position: fixed; right: 1rem; bottom: 1rem; z-index: 50}
+    .modal-backdrop{position:fixed; inset:0; background: rgba(0,0,0,0.6); display:none}
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; padding:1rem}
+    .show{display:flex}
+    .show-block{display:block}
+    .pill-filter button.active{background: var(--accent); color:#06232a}
+    .thumb{background: linear-gradient(180deg,#1a1f42,#15193a); border:1px solid rgba(255,255,255,0.08)}
+    .img-fill{width:100%; height:100%; object-fit:cover}
+  </style>
+</head>
+<body>
+  <!-- Top bar -->
+  <div class="w-full hero-grad">
+    <header class="max-w-7xl mx-auto px-4 xl:px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl grid place-items-center bg-cyan-400/20 ring-brand">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M3 7c4-3 8-3 12 0s8 3 6 9-8 5-12 2-8-8-6-11z" stroke="#8af2ff" stroke-width="1.5"/>
+            <path d="M5 9c3-2 6-2 9 0M7 11c2-1 4-1 6 0" stroke="#8af2ff" stroke-opacity=".6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="text-xl font-bold tracking-wide">Rèm Hùng Nguyễn</div>
+          <div class="text-xs text-[color:var(--muted)]">Tôn vinh không gian sống</div>
+        </div>
+      </div>
+      <nav class="hidden md:flex items-center gap-2">
+        <a href="#" data-route="home" class="px-4 py-2 rounded-lg hover:bg-white/5 nav-link">Trang chủ</a>
+        <a href="#" data-route="products" class="px-4 py-2 rounded-lg hover:bg-white/5 nav-link">Sản phẩm</a>
+        <a href="#" data-route="collections" class="px-4 py-2 rounded-lg hover:bg-white/5 nav-link">Bộ sưu tập</a>
+        <a href="#" data-route="about" class="px-4 py-2 rounded-lg hover:bg-white/5 nav-link">Về chúng tôi</a>
+        <a href="#" data-route="contact" class="px-4 py-2 rounded-lg hover:bg-white/5 nav-link">Liên hệ</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="openCart" class="btn btn-light px-3 py-2 rounded-xl">
+          <span class="relative">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M5 5h2l1 10h10l2-7H7" stroke="#9db2ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="10" cy="20" r="1.5" fill="#9db2ff"/><circle cx="18" cy="20" r="1.5" fill="#9db2ff"/>
+            </svg>
+            <span id="cartCount" class="absolute -top-2 -right-2 text-[11px] bg-pink-500 text-white px-1.5 py-0.5 rounded pill min-w-5 text-center">0</span>
+          </span>
+        </button>
+        <button data-route="contact" class="btn btn-primary px-4 py-2.5 rounded-xl">Tư vấn miễn phí</button>
+        <button id="mobileMenuBtn" class="md:hidden btn btn-ghost px-3 py-2 rounded-xl">☰</button>
+      </div>
+    </header>
+    <!-- Mobile nav -->
+    <div id="mobileMenu" class="hidden md:hidden max-w-7xl mx-auto px-4 pb-4">
+      <div class="glass rounded-2xl p-3 grid gap-1">
+        <a href="#" data-route="home" class="px-3 py-2 rounded-lg hover:bg-white/5 nav-link">Trang chủ</a>
+        <a href="#" data-route="products" class="px-3 py-2 rounded-lg hover:bg-white/5 nav-link">Sản phẩm</a>
+        <a href="#" data-route="collections" class="px-3 py-2 rounded-lg hover:bg-white/5 nav-link">Bộ sưu tập</a>
+        <a href="#" data-route="about" class="px-3 py-2 rounded-lg hover:bg-white/5 nav-link">Về chúng tôi</a>
+        <a href="#" data-route="contact" class="px-3 py-2 rounded-lg hover:bg-white/5 nav-link">Liên hệ</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Page container -->
+  <main class="max-w-7xl mx-auto px-4 xl:px-6 py-8 space-y-10">
+    <!-- HOME -->
+    <section data-page="home" class="space-y-10">
+      <div class="grid lg:grid-cols-2 gap-8 items-center">
+        <div class="space-y-6">
+          <div class="inline-flex items-center gap-2 badge px-3 py-1 rounded-full text-sm">
+            <span>Chất liệu cao cấp</span> • <span>Bảo hành 24 tháng</span>
+          </div>
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">
+            Biến căn nhà thành tổ ấm với
+            <span class="text-cyan-300">Rèm Hùng Nguyễn</span>
+          </h1>
+          <p class="text-[color:var(--muted)] text-lg">Tư vấn - đo lắp tận nơi. Hơn 200 mẫu rèm hiện đại, tối ưu ánh sáng và cách nhiệt cho mọi không gian.</p>
+          <div class="flex flex-wrap gap-3">
+            <button data-route="products" class="btn btn-primary px-5 py-3 rounded-2xl">Xem sản phẩm</button>
+            <button data-route="contact" class="btn btn-ghost px-5 py-3 rounded-2xl">Đặt lịch tư vấn</button>
+          </div>
+          <div class="flex items-center gap-6 text-sm text-[color:var(--muted)] pt-2">
+            <div class="flex items-center gap-2"><span class="text-green-400">★</span> 4.9/5 từ khách hàng</div>
+            <div class="flex items-center gap-2"><span class="text-green-400">✓</span> Miễn phí vận chuyển nội thành</div>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="aspect-[4/3] rounded-3xl card shadow-soft overflow-hidden hover-lift">
+            <div class="absolute inset-0 grid md:grid-cols-2">
+              <div class="p-6 md:p-8 flex flex-col justify-between">
+                <div>
+                  <div class="text-sm text-cyan-300">Rèm cửa phòng khách</div>
+                  <div class="text-2xl font-semibold mt-1">Bộ Rèm Linen Breeze</div>
+                  <p class="text-[color:var(--muted)] mt-2">Chất vải linen thoáng mát, tông be kem sang trọng.</p>
+                </div>
+                <div>
+                  <div class="flex gap-2">
+                    <span class="tag px-3 py-1 rounded-full text-sm">Cản sáng 70%</span>
+                    <span class="tag px-3 py-1 rounded-full text-sm">Giặt máy</span>
+                  </div>
+                  <div class="mt-4 flex items-center gap-3">
+                    <div class="text-3xl font-bold price">1.290.000₫</div>
+                    <button class="btn btn-primary px-4 py-2 rounded-xl" data-add="linen-breeze">Thêm vào giỏ</button>
+                  </div>
+                </div>
+              </div>
+              <div class="p-6 md:p-8 bg-gradient-to-br from-cyan-400/10 via-transparent to-fuchsia-400/10">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="thumb rounded-2xl aspect-square overflow-hidden">
+                    <img src="https://remkhanhduong.com/sanpham-rem-vai-silicon-cho-cua-so-phong-giam-doc-dep-le-duc-tho-ha-noi-rs01-600x500.jpg" alt="Mẫu rèm" class="img-fill"/>
+                  </div>
+                  <div class="thumb rounded-2xl aspect-square"></div>
+                  <div class="thumb rounded-2xl aspect-square"></div>
+                  <div class="thumb rounded-2xl aspect-square"></div>
+                </div>
+                <div class="text-xs text-[color:var(--muted)] mt-4">Ảnh minh họa</div>
+              </div>
+            </div>
+          </div>
+          <div class="absolute -bottom-6 -left-6 bg-emerald-400/15 border border-emerald-400/30 text-emerald-200 px-4 py-2 rounded-xl backdrop-blur-md">Giảm đến 20% tuần này</div>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <div class="flex items-end justify-between">
+          <h2 class="text-2xl font-bold">Danh mục nổi bật</h2>
+          <button data-route="products" class="text-cyan-300 hover:underline">Xem tất cả</button>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="card rounded-2xl p-5 hover-lift">
+            <div class="text-lg font-semibold">Rèm Vải</div>
+            <p class="text-[color:var(--muted)] mt-1">Mềm mại, sang trọng cho mọi phòng.</p>
+            <button class="mt-4 btn btn-light px-4 py-2 rounded-xl" data-route="products" data-filter="fabric">Khám phá</button>
+          </div>
+          <div class="card rounded-2xl p-5 hover-lift">
+            <div class="text-lg font-semibold">Rèm Cuốn</div>
+            <p class="text-[color:var(--muted)] mt-1">Gọn gàng, hiện đại cho văn phòng.</p>
+            <button class="mt-4 btn btn-light px-4 py-2 rounded-xl" data-route="products" data-filter="roller">Khám phá</button>
+          </div>
+          <div class="card rounded-2xl p-5 hover-lift">
+            <div class="text-lg font-semibold">Rèm Roman</div>
+            <p class="text-[color:var(--muted)] mt-1">Phong cách Âu, xếp lớp tinh tế.</p>
+            <button class="mt-4 btn btn-light px-4 py-2 rounded-xl" data-route="products" data-filter="roman">Khám phá</button>
+          </div>
+          <div class="card rounded-2xl p-5 hover-lift">
+            <div class="text-lg font-semibold">Rèm Sáo Gỗ</div>
+            <p class="text-[color:var(--muted)] mt-1">Ấm áp, tự nhiên và bền đẹp.</p>
+            <button class="mt-4 btn btn-light px-4 py-2 rounded-xl" data-route="products" data-filter="wood">Khám phá</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section data-page="products" class="hidden space-y-8">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-bold">Sản phẩm</h2>
+          <p class="text-[color:var(--muted)]">Chọn theo nhu cầu của bạn</p>
+        </div>
+        <div class="pill-filter flex flex-wrap gap-2">
+          <button class="btn btn-ghost px-4 py-2 rounded-full active" data-filter="all">Tất cả</button>
+          <button class="btn btn-ghost px-4 py-2 rounded-full" data-filter="fabric">Rèm vải</button>
+          <button class="btn btn-ghost px-4 py-2 rounded-full" data-filter="roller">Rèm cuốn</button>
+          <button class="btn btn-ghost px-4 py-2 rounded-full" data-filter="roman">Rèm roman</button>
+          <button class="btn btn-ghost px-4 py-2 rounded-full" data-filter="wood">Rèm sáo gỗ</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
+
+    <!-- COLLECTIONS -->
+    <section data-page="collections" class="hidden space-y-8">
+      <div class="flex items-end justify-between">
+        <h2 class="text-3xl font-bold">Bộ sưu tập</h2>
+        <div class="text-[color:var(--muted)]">Xu hướng 2025</div>
+      </div>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card rounded-3xl p-6 hover-lift">
+          <div class="text-sm text-cyan-300">Signature</div>
+          <div class="text-2xl font-semibold mt-1">Ocean Calm</div>
+          <p class="text-[color:var(--muted)] mt-2">Tông xanh biển dịu, giúp không gian mát mắt và thư thái.</p>
+          <button data-route="products" data-filter="fabric" class="mt-4 btn btn-primary px-4 py-2 rounded-xl">Xem mẫu</button>
+        </div>
+        <div class="card rounded-3xl p-6 hover-lift">
+          <div class="text-sm text-cyan-300">Premium</div>
+          <div class="text-2xl font-semibold mt-1">Urban Minimal</div>
+          <p class="text-[color:var(--muted)] mt-2">Đơn giản, tinh gọn cho căn hộ hiện đại.</p>
+          <button data-route="products" data-filter="roller" class="mt-4 btn btn-primary px-4 py-2 rounded-xl">Xem mẫu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section data-page="about" class="hidden space-y-8">
+      <h2 class="text-3xl font-bold">Về Rèm Hùng Nguyễn</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card rounded-3xl p-6 space-y-4">
+          <p class="text-[color:var(--muted)]">Chúng tôi mang đến giải pháp rèm cửa trọn gói: tư vấn phù hợp phong cách, đo đạc chính xác, lắp đặt gọn gàng và bảo hành chu đáo.</p>
+          <ul class="grid gap-2">
+            <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">✓</span><span>Đội ngũ giàu kinh nghiệm</span></li>
+            <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">✓</span><span>Chất liệu chuẩn châu Âu</span></li>
+            <li class="flex items-start gap-3"><span class="text-green-400 mt-0.5">✓</span><span>Bảo hành tận tâm 24 tháng</span></li>
+          </ul>
+        </div>
+        <div class="card rounded-3xl p-6 space-y-4">
+          <div class="text-lg font-semibold">Quy trình làm việc</div>
+          <ol class="grid gap-3 text-[color:var(--muted)]">
+            <li><span class="text-cyan-300">1.</span> Tư vấn & chọn mẫu</li>
+            <li><span class="text-cyan-300">2.</span> Đo đạc tại nhà</li>
+            <li><span class="text-cyan-300">3.</span> May & lắp đặt</li>
+            <li><span class="text-cyan-300">4.</span> Bảo hành & bảo trì</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section data-page="contact" class="hidden space-y-8">
+      <h2 class="text-3xl font-bold">Liên hệ</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="card rounded-3xl p-6 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl grid place-items-center bg-emerald-400/15 border border-emerald-400/30">📞</div>
+            <div>
+              <div class="text-sm text-[color:var(--muted)]">Điện thoại</div>
+              <a href="tel:0342355299" class="text-lg font-semibold hover:underline">0342355299</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl grid place-items-center bg-cyan-400/15 border border-cyan-400/30">✉️</div>
+            <div>
+              <div class="text-sm text-[color:var(--muted)]">Email</div>
+              <a href="mailto:hung@gamil.com" class="text-lg font-semibold hover:underline">hung@gamil.com</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl grid place-items-center bg-fuchsia-400/15 border border-fuchsia-400/30">📍</div>
+            <div>
+              <div class="text-sm text-[color:var(--muted)]">Địa chỉ</div>
+              <div class="text-lg font-semibold">Hà Nội, Việt Nam</div>
+            </div>
+          </div>
+          <div class="divider my-2"></div>
+          <p class="text-[color:var(--muted)] text-sm">Form liên hệ dưới đây để bạn thử trải nghiệm.</p>
+        </div>
+        <div class="card rounded-3xl p-6">
+          <div class="text-lg font-semibold mb-4">Gửi yêu cầu</div>
+          <form id="contactForm" class="grid gap-4">
+            <input class="input px-4 py-3" placeholder="Họ và tên"/>
+            <input class="input px-4 py-3" placeholder="Số điện thoại"/>
+            <textarea class="input px-4 py-3 min-h-[120px]" placeholder="Nội dung cần tư vấn"></textarea>
+            <button class="btn btn-primary px-5 py-3 rounded-2xl" type="submit">Gửi yêu cầu</button>
+          </form>
+          <div id="contactNote" class="hidden mt-4 text-emerald-300">Cảm ơn bạn! Yêu cầu đã được ghi nhận.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Cart Button -->
+  <button id="floatingCart" class="sticky-cart btn btn-primary rounded-full px-4 py-3 shadow-soft">
+    🛒 <span class="ml-2">Giỏ hàng</span> <span id="cartCountFloat" class="ml-2 bg-white/20 px-2 py-0.5 rounded pill">0</span>
+  </button>
+
+  <!-- Cart Modal -->
+  <div id="backdrop" class="modal-backdrop"></div>
+  <div id="cartModal" class="modal">
+    <div class="w-full max-w-2xl card rounded-3xl p-6 relative">
+      <button id="closeCart" class="absolute top-4 right-4 btn btn-ghost px-3 py-1.5 rounded-xl">✕</button>
+      <h3 class="text-2xl font-bold mb-4">Giỏ hàng</h3>
+      <div id="cartList" class="grid gap-3"></div>
+      <div class="divider my-4"></div>
+      <div class="flex items-center justify-between">
+        <div class="text-[color:var(--muted)]">Tạm tính</div>
+        <div id="cartSubtotal" class="text-xl font-semibold price">0₫</div>
+      </div>
+      <div class="mt-4 grid md:grid-cols-2 gap-3">
+        <button id="clearCart" class="btn btn-ghost px-4 py-3 rounded-xl">Xóa giỏ</button>
+        <button id="checkoutBtn" class="btn btn-primary px-4 py-3 rounded-xl">Đặt hàng</button>
+      </div>
+      <p class="text-xs text-[color:var(--muted)] mt-4">Thanh toán giả lập để bạn trải nghiệm. Không phát sinh giao dịch thật.</p>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="modal">
+    <div class="w-full max-w-xl card rounded-3xl p-6 relative">
+      <button id="closeCheckout" class="absolute top-4 right-4 btn btn-ghost px-3 py-1.5 rounded-xl">✕</button>
+      <h3 class="text-2xl font-bold mb-4">Đặt hàng</h3>
+      <form id="checkoutForm" class="grid gap-4">
+        <input class="input px-4 py-3" placeholder="Họ và tên người nhận" required/>
+        <input class="input px-4 py-3" placeholder="Số điện thoại" required/>
+        <input class="input px-4 py-3" placeholder="Địa chỉ nhận hàng" required/>
+        <select class="input px-4 py-3" required>
+          <option value="">Chọn phương thức thanh toán</option>
+          <option>Thanh toán khi nhận hàng (COD)</option>
+          <option>Chuyển khoản (giả lập)</option>
+        </select>
+        <button class="btn btn-primary px-5 py-3 rounded-2xl" type="submit">Xác nhận đặt hàng</button>
+      </form>
+      <div id="checkoutNote" class="hidden mt-4 text-emerald-300">Đã nhận đơn! Chúng tôi sẽ liên hệ để xác nhận.</div>
+    </div>
+  </div>
+
+  <footer class="mt-10">
+    <div class="max-w-7xl mx-auto px-4 xl:px-6 py-10">
+      <div class="grid md:grid-cols-4 gap-6 card rounded-3xl p-6">
+        <div class="space-y-2">
+          <div class="text-lg font-semibold">Rèm Hùng Nguyễn</div>
+          <div class="text-[color:var(--muted)] text-sm">Tư vấn – Đo lắp – Bảo hành 24 tháng</div>
+        </div>
+        <div>
+          <div class="font-semibold mb-2">Danh mục</div>
+          <ul class="grid gap-1 text-[color:var(--muted)]">
+            <li><a href="#" data-route="products" data-filter="fabric" class="hover:underline">Rèm vải</a></li>
+            <li><a href="#" data-route="products" data-filter="roller" class="hover:underline">Rèm cuốn</a></li>
+            <li><a href="#" data-route="products" data-filter="roman" class="hover:underline">Rèm roman</a></li>
+            <li><a href="#" data-route="products" data-filter="wood" class="hover:underline">Rèm sáo gỗ</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-2">Hỗ trợ</div>
+          <ul class="grid gap-1 text-[color:var(--muted)]">
+            <li><a href="#" data-route="about" class="hover:underline">Giới thiệu</a></li>
+            <li><a href="#" data-route="contact" class="hover:underline">Liên hệ</a></li>
+            <li><a href="#" data-route="collections" class="hover:underline">Bộ sưu tập</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="font-semibold mb-2">Liên hệ</div>
+          <div class="text-[color:var(--muted)] text-sm">
+            Điện thoại: <a href="tel:0342355299" class="hover:underline">0342355299</a><br/>
+            Email: <a href="mailto:hung@gamil.com" class="hover:underline">hung@gamil.com</a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center text-[color:var(--muted)] text-sm mt-6">© 2025 Rèm Hùng Nguyễn. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // State
+    const pages = document.querySelectorAll('[data-page]');
+    const navLinks = document.querySelectorAll('.nav-link, [data-route]');
+    const productGrid = document.getElementById('productGrid');
+    const cartCount = document.getElementById('cartCount');
+    const cartCountFloat = document.getElementById('cartCountFloat');
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    // Dữ liệu sản phẩm (mở rộng)
+    const PRODUCTS = [
+      // Rèm vải
+      {id:'fabric-1', name:'Linen Breeze', type:'fabric', price:1290000, tags:['Cản sáng 70%','Giặt máy']},
+      {id:'fabric-2', name:'Velvet Luxe', type:'fabric', price:1650000, tags:['Cản sáng 90%','Cách âm nhẹ']},
+      {id:'fabric-3', name:'Cotton Pure', type:'fabric', price:1150000, tags:['Thoáng khí','Mềm mại']},
+      {id:'fabric-4', name:'Sheer Light', type:'fabric', price:790000, tags:['Lấy sáng','Không bám bụi']},
+      {id:'fabric-5', name:'Silicon RS01', type:'fabric', price:2150000, tags:['Cao cấp','Bóng mượt']},
+      {id:'fabric-6', name:'Cotton Luxe', type:'fabric', price:1390000, tags:['Mềm mại','Phong cách hiện đại']},
+      {id:'fabric-7', name:'Silk Royal', type:'fabric', price:2250000, tags:['Lụa cao cấp','Sang trọng']},
+      {id:'fabric-8', name:'Floral Garden', type:'fabric', price:1490000, tags:['Hoa văn','Lãng mạn']},
+      {id:'fabric-9', name:'Modern Grey', type:'fabric', price:1350000, tags:['Màu xám','Phong cách hiện đại']},
+   
+      // Rèm cuốn
+      {id:'roller-1', name:'Urban Roller', type:'roller', price:980000, tags:['Chống nắng','Dễ vệ sinh']},
+      {id:'roller-2', name:'Eco Shade', type:'roller', price:850000, tags:['Cản nhiệt','Thân thiện']},
+      {id:'roller-3', name:'Day & Night', type:'roller', price:1250000, tags:['Hai lớp','Điều chỉnh sáng']},
+      {id:'roller-4', name:'Blackout Pro', type:'roller', price:1390000, tags:['Cản sáng 100%','Phòng ngủ']},
+      {id:'roller-5', name:'Minimal Grey', type:'roller', price:1190000, tags:['Phong cách tối giản','Hiện đại']},
+      {id:'roller-6', name:'Natural Bamboo', type:'roller', price:1450000, tags:['Mây tre tự nhiên','Phong thủy']},
+      {id:'roller-7', name:'Ocean Blue', type:'roller', price:1280000, tags:['Màu xanh biển','Mát mẻ']},
+      {id:'roller-8', name:'Sun Blocker', type:'roller', price:1520000, tags:['Chống nắng gắt','Cản sáng 100%']},
+
+      // Rèm roman
+      {id:'roman-1', name:'Classy Roman', type:'roman', price:1450000, tags:['Xếp lớp','Phong cách Âu']},
+      {id:'roman-2', name:'Nordic Fold', type:'roman', price:1590000, tags:['Tối giản','Tinh tế']},
+      {id:'roman-3', name:'Pastel Roman', type:'roman', price:1320000, tags:['Màu pastel','Nhẹ nhàng']},
+      {id:'roman-4', name:'Luxury Roman', type:'roman', price:1850000, tags:['Vải nhung','Sang trọng']},
+      {id:'roman-5', name:'Classic Beige', type:'roman', price:1420000, tags:['Tông màu trung tính','Thanh lịch']},
+      {id:'roman-6', name:'Vintage Charm', type:'roman', price:1620000, tags:['Phong cách cổ điển','Trang nhã']},
+      {id:'roman-7', name:'Golden Shine', type:'roman', price:1780000, tags:['Màu vàng ánh kim','Sang trọng']},
+      // Rèm sáo gỗ
+      {id:'wood-1', name:'Oakwood Slat', type:'wood', price:1890000, tags:['Tự nhiên','Bền bỉ']},
+      {id:'wood-2', name:'Walnut Warm', type:'wood', price:2050000, tags:['Tông nâu','Sang trọng']},
+      {id:'wood-3', name:'Maple Light', type:'wood', price:1750000, tags:['Sáng màu','Nhẹ nhàng']},
+      {id:'wood-4', name:'Dark Mahogany', type:'wood', price:2150000, tags:['Gỗ đỏ','Đẳng cấp']},
+      {id:'wood-5', name:'Pine Fresh', type:'wood', price:1690000, tags:['Thơm mùi gỗ','Nhẹ nhàng']},
+      {id:'wood-6', name:'Teak Premium', type:'wood', price:2390000, tags:['Gỗ teak nhập khẩu','Siêu bền']},
+      {id:'wood-7', name:'Rustic Oak', type:'wood', price:1990000, tags:['Phong cách mộc','Tự nhiên']},
+      {id:'wood-8', name:'Cherry Classic', type:'wood', price:2290000, tags:['Gỗ anh đào','Đỏ nâu quý phái']},      
+    ];
+
+    // Ảnh cho sản phẩm (link bạn cung cấp + minh họa cho mẫu khác)
+    const IMAGES = {
+     'fabric-1': 'https://remkhanhduong.com/sanpham-rem-spa-voan-lua-cao-cap-cho-spa-tai-nguyen-van-huyen-cau-giay-600x500.jpg',
+     'fabric-2': 'https://remkhanhduong.com/sanpham-rem-vai-thong-tang-cao-cap-su-lua-chon-hoan-hao-cho-khong-gian-sang-trong-tai-an-khanh-hoai-duc-ha-noi-600x500.jpg',
+     'fabric-3': 'https://remkhanhduong.com/sanpham-rem-spa-hoa-tiet-la-cho-khu-tham-my-benh-vien-hoe-nhai-ba-dinh-600x500.jpg',
+     'fabric-4': 'https://remkhanhduong.com/sanpham-rem-spa-cho-tham-my-vien-han-quoc-tai-khuat-duy-tien-600x500.jpg',
+     'fabric-5': 'https://remkhanhduong.com/sanpham-rem-vai-silicon-cho-cua-so-phong-giam-doc-dep-le-duc-tho-ha-noi-rs01-600x500.jpg',
+     'fabric-6': 'https://remkhanhduong.com/sanpham-rem-vai-hai-lop-phu-hop-cho-phong-khach-truyen-thong-cua-gia-dinh-600x500.jpg',
+     'fabric-7': 'https://remkhanhduong.com/sanpham-rem-vai-hai-lop-an-tuong-lap-dat-cho-phong-nghi-ngoi-tai-ha-dong-ha-noi-600x500.jpg',
+     'fabric-8': 'https://remkhanhduong.com/sanpham-rem-vai-hai-lop-hien-dai-duoc-lap-dat-cho-phong-cuoi-tai-dan-phuong-ha-noi-600x500.jpg',
+     'fabric-9': 'https://remkhanhduong.com/sanpham-rem-vai-hai-lop-mau-sac-ca-tinh-cho-phong-ngu-master-tai-nam-tu-liem-ha-noi-600x500.jpg',
+
+     'roller-1': 'https://remkhanhduong.com/sanpham-rem-cuon-mau-tron-cho-cua-hang-van-phong-kinh-tai-xuan-thuy-600x500.jpg',
+     'roller-2': 'https://remkhanhduong.com/sanpham-rem-che-nang-mua-ban-cong-chung-cu-ngoai-troi-tai-indochina-241-xuan-thuy-cau-giay-600x500.jpg',
+     'roller-3': 'https://remkhanhduong.com/sanpham-rem-che-nang-mua-ngoai-troi-tai-sunny-garden-sai-son-quoc-oai-ha-noi-600x500.jpg',
+     'roller-4': 'https://remkhanhduong.com/sanpham-rem-cuon-sang-trong-cho-phong-hop-van-phong-tai-tran-duy-hung-600x500.jpg',
+     'roller-5': 'https://remkhanhduong.com/sanpham-rem-cuon-toi-gian-che-vach-kinh-cho-van-phong-tai-le-van-luong-ha-noi-600x500.jpg',
+     'roller-6': 'https://remkhanhduong.com/sanpham-rem-cuon-sang-trong-dep-cho-nha-hang-tai-hoan-kiem-600x500.jpg',
+     'roller-7': 'https://remkhanhduong.com/sanpham-rem-cuon-don-gian-tinh-te-cho-van-phong-tai-hoang-mai-600x500.jpg',
+     'roller-8': 'https://remkhanhduong.com/sanpham-rem-cuon-chong-nang-van-phong-chat-luong-tai-hai-ba-trung-ha-noi-600x500.jpg',
+
+     'roman-1': 'https://remkhanhduong.com/sanpham-rem-ban-cong-chong-nang-mua-tu-dong-cao-cap-tai-tay-ho-600x500.jpg',
+     'roman-2': 'https://remkhanhduong.com/sanpham-rem-roman-phong-be-trai-dep-600x500.jpg',
+     'roman-3': 'https://remkhanhduong.com/sanpham-rem-roman-hoa-tiet-600x500.jpg',
+     'roman-4': 'https://remkhanhduong.com/sanpham-rem-cua-roman-xep-lop-phoi-mau-dep-rm-30-o-trung-kinh-600x500.jpg',
+     'roman-5': 'https://remkhanhduong.com/sanpham-rem-vai-roman-2-lop-mau-xanh-dep-o-chung-cu-bo-cong-an-rm-29-600x500.jpg',
+     'roman-6': 'https://remkhanhduong.com/sanpham-rem-roman-rm26-600x500.jpg',
+     'roman-7': 'https://remkhanhduong.com/sanpham-rem-roman-rm24-600x500.jpg',
+
+     'wood-1': 'https://remkhanhduong.com/sanpham-rem-go-duoc-lap-dat-tai-truong-dinh-ma-510-600x500.jpg',
+     'wood-2': 'https://remkhanhduong.com/sanpham-rem-go-lap-dat-tai-ton-duc-thang-ma-022-600x500.jpg',
+     'wood-3': 'https://remkhanhduong.com/sanpham-rem-hat-go-phong-khach-phong-thuy-go-huong-do-600x500.jpg',
+     'wood-4': 'https://remkhanhduong.com/sanpham-rem-go-ngoai-troi-cho-choi-luc-giac-tai-vinh-phuc-600x500.jpg',
+     'wood-5': 'https://remkhanhduong.com/sanpham-rem-cua-go-dep-thanh-lich-danh-cho-van-phong-tai-ha-noi-dkk02-600x500.jpg',
+     'wood-6': 'https://remkhanhduong.com/sanpham-rem-go-cao-cap-dep-sang-trong-tai-kdt-xala-ha-noi-msj-305-600x500.jpg',
+     'wood-7': 'https://remkhanhduong.com/sanpham-rem-go-tung-chat-luong-cao-tai-kdt-an-hung-duong-noi-stw-030-600x500.jpg',
+     'wood-8': 'https://remkhanhduong.com/sanpham-rem-cua-go-sang-trong-tai-dimperia-garden-nguyen-huy-tuong-msj-301-600x500.jpg',
+};
+
+    let cart = JSON.parse(localStorage.getItem('cart-curtain')||'[]');
+
+    // Helpers
+    const format = n => n.toLocaleString('vi-VN') + '₫';
+    const saveCart = () => { localStorage.setItem('cart-curtain', JSON.stringify(cart)); updateCartCount(); };
+    const updateCartCount = () => {
+      const total = cart.reduce((s,i)=>s+i.qty,0);
+      cartCount.textContent = total;
+      cartCountFloat.textContent = total;
+    };
+
+    // Tạo ảnh minh họa nếu chưa có ảnh thật
+    function imageTag(p){
+      if(IMAGES[p.id]){
+        return `<img src="${IMAGES[p.id]}" alt="Rèm ${p.name}" class="img-fill" />`;
+      }
+      // SVG minh họa theo loại
+      const palette = {
+        fabric: ['#94a3b8','#64748b'],
+        roller: ['#86efac','#34d399'],
+        roman:  ['#f0abfc','#d946ef'],
+        wood:   ['#fbbf24','#b45309']
+      }[p.type] || ['#93c5fd','#3b82f6'];
+
+      return `
+        <svg viewBox="0 0 160 120" class="img-fill" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="g${p.id}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${palette[0]}"/>
+              <stop offset="100%" stop-color="${palette[1]}"/>
+            </linearGradient>
+          </defs>
+          <rect width="160" height="120" fill="url(#g${p.id})"/>
+          <!-- vạt rèm -->
+          <g fill="rgba(255,255,255,0.2)">
+            <rect x="15" y="10" width="18" height="100" rx="6"/>
+            <rect x="38" y="10" width="18" height="100" rx="6"/>
+            <rect x="61" y="10" width="18" height="100" rx="6"/>
+            <rect x="84" y="10" width="18" height="100" rx="6"/>
+            <rect x="107" y="10" width="18" height="100" rx="6"/>
+            <rect x="130" y="10" width="18" height="100" rx="6"/>
+          </g>
+        </svg>
+      `;
+    }
+
+    // Routing
+    function showPage(name){
+      pages.forEach(p => p.classList.add('hidden'));
+      const page = document.querySelector(`[data-page="${name}"]`);
+      if(page) page.classList.remove('hidden');
+      document.querySelectorAll('nav .nav-link').forEach(a=>a.classList.remove('nav-active'));
+      document.querySelectorAll(`nav .nav-link[data-route="${name}"]`).forEach(a=>a.classList.add('nav-active'));
+      window.scrollTo({top:0, behavior:'smooth'});
+      if(name==='products') renderProducts();
+    }
+
+    // Render products
+    function renderProducts(filter='all'){
+      document.querySelectorAll('.pill-filter button').forEach(b=>{
+        b.classList.remove('active');
+        if(b.dataset.filter===filter) b.classList.add('active');
+        if(filter==='all' && b.dataset.filter==='all') b.classList.add('active');
+      });
+
+      const list = PRODUCTS.filter(p => filter==='all' ? true : p.type===filter);
+      productGrid.innerHTML = list.map(p=>`
+        <div class="card rounded-2xl p-5 hover-lift flex flex-col">
+          <div class="rounded-xl aspect-[4/3] mb-4 thumb overflow-hidden">
+            ${imageTag(p)}
+          </div>
+          <div class="flex-1">
+            <div class="text-sm text-cyan-300 capitalize">${labelType(p.type)}</div>
+            <div class="text-xl font-semibold mt-1">${p.name}</div>
+            <div class="flex gap-2 mt-2">${p.tags.map(t=>`<span class="tag px-2.5 py-1 rounded-full text-xs">${t}</span>`).join('')}</div>
+          </div>
+          <div class="mt-4 flex items-center justify-between">
+            <div class="text-2xl font-bold price">${format(p.price)}</div>
+            <div class="flex items-center gap-2">
+              <button class="btn btn-ghost px-3 py-2 rounded-xl" data-view="${p.id}">Xem</button>
+              <button class="btn btn-primary px-3 py-2 rounded-xl" data-add="${p.id}">Thêm</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      productGrid.querySelectorAll('[data-add]').forEach(btn=>{
+        btn.addEventListener('click', ()=> addToCart(btn.dataset.add, 1));
+      });
+      productGrid.querySelectorAll('[data-view]').forEach(btn=>{
+        btn.addEventListener('click', ()=> openQuickView(btn.dataset.view));
+      });
+    }
+
+    function labelType(t){
+      return { fabric:'Rèm vải', roller:'Rèm cuốn', roman:'Rèm roman', wood:'Rèm sáo gỗ' }[t] || 'Rèm';
+    }
+
+    function addToCart(id, qty=1){
+      const p = PRODUCTS.find(x=>x.id===id) || (id==='linen-breeze' ? PRODUCTS[0] : null);
+      if(!p) return;
+      const idx = cart.findIndex(i=>i.id===p.id);
+      if(idx>-1) cart[idx].qty += qty;
+      else cart.push({id:p.id, name:p.name, price:p.price, qty});
+      saveCart();
+      openCart();
+    }
+
+    // Xem nhanh
+    function openQuickView(id){
+      const p = PRODUCTS.find(x=>x.id===id);
+      if(!p) return;
+      alert(`${p.name}\nGiá: ${format(p.price)}\nDanh mục: ${labelType(p.type)}`);
+    }
+
+    // Cart UI
+    const backdrop = document.getElementById('backdrop');
+    const cartModal = document.getElementById('cartModal');
+    const openCartBtn = document.getElementById('openCart');
+    const floatingCart = document.getElementById('floatingCart');
+    const closeCartBtn = document.getElementById('closeCart');
+    const cartList = document.getElementById('cartList');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const clearCartBtn = document.getElementById('clearCart');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    function renderCart(){
+      if(cart.length===0){
+        cartList.innerHTML = `<div class="text-[color:var(--muted)]">Giỏ hàng đang trống.</div>`;
+        cartSubtotal.textContent = '0₫';
+        return;
+      }
+      cartList.innerHTML = cart.map((i,idx)=>`
+        <div class="flex items-center justify-between gap-3 p-3 rounded-xl glass">
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl thumb overflow-hidden">
+              ${imageThumb(i.id)}
+            </div>
+            <div>
+              <div class="font-semibold">${i.name}</div>
+              <div class="text-sm text-[color:var(--muted)]">${format(i.price)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button class="btn btn-ghost px-3 py-2 rounded-xl" data-dec="${idx}">-</button>
+            <div class="min-w-8 text-center">${i.qty}</div>
+            <button class="btn btn-ghost px-3 py-2 rounded-xl" data-inc="${idx}">+</button>
+            <button class="btn btn-ghost px-3 py-2 rounded-xl text-red-300" data-del="${idx}">Xóa</button>
+          </div>
+        </div>
+      `).join('');
+      const subtotal = cart.reduce((s,i)=>s+i.price*i.qty,0);
+      cartSubtotal.textContent = format(subtotal);
+
+      cartList.querySelectorAll('[data-dec]').forEach(b=>b.addEventListener('click', ()=>{
+        const idx = +b.dataset.dec;
+        cart[idx].qty = Math.max(1, cart[idx].qty-1);
+        saveCart(); renderCart();
+      }));
+      cartList.querySelectorAll('[data-inc]').forEach(b=>b.addEventListener('click', ()=>{
+        const idx = +b.dataset.inc;
+        cart[idx].qty += 1;
+        saveCart(); renderCart();
+      }));
+      cartList.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click', ()=>{
+        const idx = +b.dataset.del;
+        cart.splice(idx,1);
+        saveCart(); renderCart();
+      }));
+    }
+
+    function imageThumb(id){
+      if(IMAGES[id]) return `<img src="${IMAGES[id]}" alt="Ảnh rèm" class="img-fill" />`;
+      return `<div class="img-fill" style="background:linear-gradient(180deg,rgba(255,255,255,0.15),transparent);"></div>`;
+    }
+
+    function openCart(){
+      renderCart();
+      backdrop.classList.add('show-block');
+      cartModal.classList.add('show');
+    }
+    function closeCart(){
+      backdrop.classList.remove('show-block');
+      cartModal.classList.remove('show');
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    floatingCart.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    backdrop.addEventListener('click', ()=>{ closeCart(); closeCheckout(); });
+
+    clearCartBtn.addEventListener('click', ()=>{
+      cart = [];
+      saveCart(); renderCart();
+    });
+
+    // Checkout
+    const checkoutModal = document.getElementById('checkoutModal');
+    const closeCheckoutBtn = document.getElementById('closeCheckout');
+    const checkoutForm = document.getElementById('checkoutForm');
+    const checkoutNote = document.getElementById('checkoutNote');
+
+    function openCheckout(){
+      checkoutNote.classList.add('hidden');
+      checkoutModal.classList.add('show');
+      backdrop.classList.add('show-block');
+    }
+    function closeCheckout(){
+      checkoutModal.classList.remove('show');
+    }
+
+    checkoutBtn.addEventListener('click', ()=>{
+      if(cart.length===0){ alert('Giỏ hàng trống'); return; }
+      openCheckout();
+    });
+    closeCheckoutBtn.addEventListener('click', closeCheckout);
+
+    checkoutForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      checkoutNote.classList.remove('hidden');
+      cart = [];
+      saveCart();
+      setTimeout(()=>{
+        closeCheckout();
+        closeCart();
+      }, 1200);
+    });
+
+    // Contact form
+    const contactForm = document.getElementById('contactForm');
+    const contactNote = document.getElementById('contactNote');
+    contactForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      contactNote.classList.remove('hidden');
+      setTimeout(()=>{ contactNote.classList.add('hidden'); }, 2000);
+    });
+
+    // Filters
+    document.querySelectorAll('.pill-filter button, [data-filter]').forEach(b=>{
+      b.addEventListener('click', ()=>{
+        const f = b.dataset.filter;
+        const route = b.dataset.route || 'products';
+        showPage(route);
+        if(f) renderProducts(f);
+      });
+    });
+
+    // Nav routing
+    navLinks.forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        e.preventDefault();
+        const name = a.dataset.route;
+        if(name){ showPage(name); }
+      });
+    });
+
+    // Mobile menu
+    mobileMenuBtn.addEventListener('click', ()=>{
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Initialize
+    updateCartCount();
+    showPage('home');
+
+    // Add from hero
+    document.querySelectorAll('[data-add]').forEach(btn=>{
+      btn.addEventListener('click', ()=> addToCart(btn.dataset.add, 1));
+    });
+  </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'971788b49237096f',t:'MTc1NTU4NDMxMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
